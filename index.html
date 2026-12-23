@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8">
+<title>Mano daržo kalendorius</title>
+<meta name="description" content="Kada sėti, sodinti, tręšti, laistyti ir nuimti daržoves Lietuvoje.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#4a2a17"><meta name="apple-mobile-web-app-title" content="Daržas">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d120b);--ink:light-dark(#24140a,#fff4e6);--mut:light-dark(#65503f,#d3bda8);--line:light-dark(#e2d6ca,#4d3626);--soft:light-dark(#f6efe7,#2e1e13);--soil:#4a2a17;--sky:light-dark(#8ad4ff,#12365c);--btn:light-dark(#24140a,#ffd400);--btnink:light-dark(#fff,#24140a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,8vw,46px);line-height:1.05;font-weight:900}h2{font-size:22px;font-weight:900;margin:28px 0 8px}h3{font-size:17px;font-weight:900}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--soft);padding:8px 14px;font-weight:700}
+input{font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 10px}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+.pri{background:var(--btn);color:var(--btnink)}.mut{color:var(--mut);font-size:15px}
+main{max-width:860px;margin:auto;padding:0 16px}[hidden]{display:none!important}
+.k{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:2px 9px;font-weight:900;font-size:14px;color:#1a0f07;white-space:nowrap}
+.k svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.seja{background:#ffd400}.sodinimas{background:#0a5cff;color:#fff}.tresimas{background:#ff7ac6}.laistymas{background:#4fe0ff}.prieziura{background:#ff8a1f}.derlius{background:#24140a;color:#fff;box-shadow:0 0 0 1.5px #fff6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sky);position:relative}header div{max-width:860px;margin:auto;padding:22px 16px 0}
+header svg{display:block;width:100%;height:clamp(170px,40vw,260px)}
+header p{font-weight:700;margin-top:4px}
+</style>
+<header><div><h1>Mano daržas</h1><p id="day"></p></div>
+<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lysvė: ridikėlis, svogūnas, morka ir agurkas">
+<circle cx="345" cy="28" r="20" fill="#ffd400"/>
+<path d="M-300 80Q-100 40 90 74T420 62T800 70V180H-300Z" fill="#3f9b3a"/>
+<path d="M-300 92H800V180H-300Z" fill="#4a2a17"/><path d="M-300 92H800V99H-300Z" fill="#6e4224"/>
+<g fill="#6e4224"><circle cx="22" cy="135" r="4"/><circle cx="118" cy="158" r="5"/><circle cx="205" cy="150" r="3"/><circle cx="300" cy="165" r="5"/><circle cx="380" cy="130" r="4"/></g>
+<g><path d="M66 96C40 84 38 54 50 44C66 54 70 78 66 96ZM68 96C66 70 72 46 86 38C98 56 88 82 68 96Z" fill="#7ed348"/><path d="M68 94C70 74 76 56 85 42" stroke="#2f7d2b" stroke-width="2" fill="none"/><circle cx="67" cy="113" r="19" fill="#ff2e63"/><path d="M50 121A19 19 0 0 0 85 119Q68 128 50 121Z" fill="#fff"/><path d="M67 131Q68 146 64 158" stroke="#fff" stroke-width="3" fill="none"/><path d="M56 104Q60 99 66 99" stroke="#ffb3c6" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g><path d="M152 98C146 70 138 48 126 34M154 98C154 66 156 42 160 22M157 98C162 72 172 54 184 44" stroke="#2f7d2b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M154 92C160 102 178 106 178 122C178 137 166 143 154 143S130 137 130 122C130 106 148 102 154 92Z" fill="#ffb21f"/><path d="M154 94C145 108 143 128 150 142M156 94C166 108 168 128 160 142" stroke="#b96a00" stroke-width="2" fill="none"/><path d="M148 143L145 154M154 143V157M160 143L164 153" stroke="#ffe9c2" stroke-width="2"/></g>
+<g><path d="M246 96C238 70 226 58 214 52M246 96C244 66 246 44 250 28M247 96C256 70 266 58 280 54" stroke="#7ed348" stroke-width="4" fill="none"/><path d="M226 62l-12 6M232 72l-13 7M247 50l-10-8M247 50l12-9M247 66l-11-7M247 66l12-8M264 62l3-13M258 72l14 2" stroke="#7ed348" stroke-width="4" stroke-linecap="round"/><path d="M229 101Q246 90 263 101Q262 138 247 174Q231 138 229 101Z" fill="#ff7a00"/><path d="M231 112h12M250 124h9M236 136h9" stroke="#b84a00" stroke-width="2.5"/></g>
+<g><path d="M330 96C326 60 336 40 322 18" stroke="#2f7d2b" stroke-width="4" fill="none"/><path d="M328 48C308 48 298 38 300 24C316 20 328 32 328 48ZM331 66C350 66 360 56 360 44C344 40 332 50 331 66Z" fill="#7ed348"/><path d="M322 58C312 56 304 62 304 72C303 84 306 91 312 91C320 90 324 72 322 58Z" fill="#1f6b2a"/><path d="M309 68V82M315 66V80" stroke="#a9e58a" stroke-width="1.8"/><path d="M336 40l5-5 5 5-5 5z" fill="#ffd400"/></g>
+</svg></header>
+<main>
+<p id="msg" class="mut" role="status" style="padding-top:12px" hidden></p>
+
+<style>
+.months{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:3px 16px 6px}.months button{flex:none}.months [aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.job{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tick{width:44px;height:44px;padding:0;border:3px solid var(--ink);background:none;border-radius:50%;font-size:22px;font-weight:900;line-height:1}
+.tick[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.nm{background:none;padding:0;min-height:30px;font-weight:900;font-size:18px;text-align:left}button.nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.when{font-weight:700;font-size:15px}.late{background:var(--ink);color:var(--bg);border-radius:6px;padding:0 7px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row input[type=text]{flex:1 1 190px}
+</style>
+<section id="v-darbai">
+<div class="months" id="months"></div>
+<div id="jobs"></div>
+<div id="waterbox"><h2>Laistymas</h2><div id="water"></div></div>
+<h2>Pridėti savo darbą</h2>
+<form id="own" class="row"><input type="text" id="own-text" maxlength="120" placeholder="Pvz., nupirkti durpių" aria-label="Darbas" required><input type="date" id="own-date" aria-label="Data" required><button class="pri">Pridėti</button></form>
+</section>
+
+<style>
+.g{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}.g .nm{font-size:15px;min-height:44px;overflow-wrap:anywhere;line-height:1.2}
+.track{position:relative;height:36px;background:repeating-linear-gradient(90deg,var(--soft) 0 8.333%,transparent 8.333% 16.666%)}
+.track i{position:absolute;height:15px;border-radius:4px;min-width:6px}.now{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.ms{display:grid;grid-template-columns:repeat(12,1fr);font-size:13px;font-weight:700;text-align:center}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+<section id="v-metai" hidden><h2 id="ytitle"></h2><div class="keys" id="keys"></div><div class="g"><span></span><div class="ms" id="ms"></div></div><div id="gantt"></div>
+<h2>Priminimai telefone</h2><p>Atsisiųsk darbus kaip kalendoriaus failą. Atidarius jį telefone, darbai atsiras kalendoriuje su priminimu 9 val. ryto. Laistymo faile nėra, jis priklauso nuo lietaus.</p><p style="margin-top:12px"><button class="pri" id="ics">Atsisiųsti kalendoriui</button></p><p id="icsmsg" class="mut" role="status"></p>
+<h2>Atsarginė kopija</h2><p>Duomenys saugomi tik šiame telefone. Prieš keisdama telefoną ar valydama naršyklę, išsaugok kopiją.</p><p class="row" style="margin-top:12px"><button id="bk">Išsaugoti kopiją</button><button id="rs">Atkurti iš kopijos</button><input type="file" id="rf" accept=".json,application/json" hidden></p><p id="bkmsg" class="mut" role="status"></p></section>
+
+<style>
+.crops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.crop{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:14px;overflow:hidden}.crop.on{border-color:#0a6cff;box-shadow:0 0 0 2px #0a6cff}
+.crop button{border-radius:0;background:none;text-align:left}.crop button:last-child{background:var(--soft);font-size:15px}.crop.on button:last-child{background:#0a5cff;color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.seg [aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+</style>
+<section id="v-darzoves" hidden><h2>Ką augini?</h2><p class="mut" style="margin-bottom:12px">Paliesk pavadinimą, kad pamatytum visą priežiūrą.</p><div class="crops" id="crops"></div>
+<h2>Koks šiemet pavasaris?</h2><p class="mut">Datos skirtos vidurio Lietuvai. Rytuose ar vėsiame slėnyje rinkis vėlesnį.</p><div class="seg" id="shift"></div>
+<h2>Trys taisyklės</h2><p>Laistyk rytą, prie šaknų, rečiau, bet gausiai. Tręšk tik drėgną žemę ir niekada neviršyk normos ant pakuotės. Šviežio mėšlo neduok morkoms, ridikėliams, svogūnams ir česnakams.</p>
+<p class="mut" style="margin-top:14px">Terminai apytiksliai: žiūrėk ir į orus, ir į sėklų pakelį. Agurkų terminai ir atstumai pagal <a href="https://www.lammc.lt/data/public/uploads/2024/03/ikok_gaires_lauko_agurkai.pdf" style="color:inherit">LAMMC gaires</a>.</p></section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--soil);display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}nav a{flex:1;max-width:200px;min-height:48px;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:900;border-radius:12px}nav a[aria-current]{background:#ffd400;color:#24140a}
+dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 20px));max-height:88dvh;overflow-y:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1a0f07b0}dialog h2{margin:0;font-size:28px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0}dt{font-weight:900}dd{margin:0}
+#toast{position:fixed;left:16px;right:16px;bottom:82px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:6;font-weight:700}#toast button{background:#ffd400;color:#24140a}
+</style>
+<nav><a href="#darbai">Darbai</a><a href="#metai">Metai</a><a href="#darzoves">Daržovės</a></nav>
+<dialog id="dlg" aria-label="Daržovės priežiūra"></dialog>
+<div id="toast" role="status" hidden><span></span><button>Atšaukti</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K={seja:['Sėti','M12 21V11M12 11C7 11 5 8 5 4c5 0 7 3 7 7zM12 14c5 0 7-3 7-6-4 0-7 2-7 6z'],sodinimas:['Sodinti','M12 3v12M7 10l5 5 5-5M4 20h16'],tresimas:['Tręšti','M12 4v16M4 12h16'],laistymas:['Laistyti','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],prieziura:['Prižiūrėti','M5 5l14 14M19 5L5 19'],derlius:['Nuimti','M4 10h16l-2 10H6zM8 10l4-6 4 6']};
+const tag=(k,t)=>`<span class="k ${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${K[k][1]}"/></svg>${t||K[k][0]}</span>`;
+/* Darbas: [tipas, nuo, iki, tekstas]. 'MM-DD' – data, skaičius – dienos po pagrindinio darbo (pažymėto *).
+   w: [kas kiek dienų, litrai/m², nuo dienos, iki dienos] */
+const C=[
+{id:'bendra',n:'Visas daržas',j:[
+['prieziura','01-10','02-10','Peržiūrėk sėklų likučius, susidaryk lysvių planą ir nusipirk, ko trūksta.'],
+['prieziura','03-25','04-15','Kai žemė nebelimpa prie kastuvo, supurenk lysves ir įterpk 3–5 l komposto į 1 m².'],
+['prieziura','05-10','06-05','Sek šalnas. Vakare uždenk agurkus, pomidorus, cukinijas ir pupeles agroplėvele.'],
+['prieziura','10-01','10-31','Išvalyk lysves, paskleisk kompostą arba šiaudų mulčą.'],
+['prieziura','12-01','12-31','Peržiūrėk rūsyje laikomas daržoves ir išmesk pūvančias.']]},
+{id:'ridikeliai',n:'Ridikėliai',g:'1–2 cm',a:'5 cm, tarp eilių 10–15 cm',s:'Morkos, salotos, žirniai',t:'Be vandens sukietėja ir aitrėja, per karščius greitai išeina į žiedus.',w:[2,10,0,35],j:[
+['*seja','04-05','05-10','Sėk tiesiai į lysvę. Kas 2 savaites pasėk dar eilutę, kad turėtum nuolat.'],
+['prieziura',8,14,'Išretink iki 5 cm ir uždenk nuo spragių.'],
+['derlius',25,40,'Rauk 2–3 cm skersmens, neperlaikyk.'],
+['seja','08-10','08-31','Rudeninė sėja: vėsesniu oru ridikėliai būna švelnesni.']]},
+{id:'svogunai',n:'Svogūnai',g:'viršūnėlė 1–2 cm po žeme',a:'8–10 cm, tarp eilių 25 cm',s:'Morkos, burokėliai',t:'Nuo liepos nebetręšk azotu ir nebelaistyk, kad galvos subręstų ir laikytųsi.',w:[6,12,0,65],j:[
+['*sodinimas','04-20','05-15','Sodink sėjinukus į įšilusią žemę. Labai smulkius gali ir anksčiau.'],
+['tresimas',21,30,'Patręšk azotinėmis trąšomis arba praskiestu dilgėlių raugu (1:10).'],
+['tresimas',42,52,'Antras tręšimas: kompleksinės trąšos su kaliu.'],
+['prieziura',14,60,'Ravėk ir purenk sekliai, svogūnai nepakenčia piktžolių.'],
+['derlius',90,110,'Rauk, kai nulinksta maždaug pusė laiškų. Džiovink 2 savaites pavėsyje, kur pučia vėjas.']]},
+{id:'morkos',n:'Morkos',g:'1–2 cm',a:'4–5 cm, tarp eilių 25–30 cm',s:'Svogūnai, česnakai, ridikėliai',t:'Dygsta 2–3 savaites. Visą tą laiką žemės paviršius turi būti drėgnas.',w:[6,15,0,120],j:[
+['*seja','04-20','05-20','Sėk į giliai supurentą žemę be šviežio mėšlo. Tarp jų pabarstyk ridikėlių, kad matytum eilutes.'],
+['prieziura',25,35,'Pirmas retinimas iki 2–3 cm. Retink vakare, po to palaistyk.'],
+['prieziura',45,55,'Antras retinimas iki 4–5 cm, apkaupk išlindusias galvutes.'],
+['tresimas',50,65,'Patręšk kalio trąšomis arba medžio pelenais (sauja į 1 m²).'],
+['derlius',120,160,'Kask sausą dieną prieš stipresnes šalnas. Lapus nusuk, o ne nupjauk.']]},
+{id:'agurkai',n:'Agurkai',g:'2 cm sunkioje, 4–5 cm lengvoje žemėje',a:'eilutėje 5–10 cm, tarp eilių 60–80 cm',s:'Krapai, pupelės, žirniai',t:'Laistyk šiltu vandeniu prie šaknų. Netręšk kalio chloridu.',w:[2,20,0,95],j:[
+['seja','04-20','04-30','Daigams: po vieną sėklą į indelį, 1–2 cm gyliu, 24–26 °C.'],
+['*seja','05-25','06-08','Sėk į lauką arba sodink daigus, kai praeina šalnos ir žemė įšyla iki 14 °C.'],
+['tresimas',18,28,'Azoto trąšos, kai augalas turi 4–6 lapus.'],
+['tresimas',40,50,'Žydint: trąšos su kaliu. Po to kartok kas 10–14 dienų.'],
+['derlius',48,95,'Skink kas antrą dieną anksti ryte, tada mezga nauji.']]},
+{id:'pomidorai',n:'Pomidorai',g:'daigams 1 cm',a:'40–50 cm, tarp eilių 70 cm',s:'Bazilikai, svogūnai, morkos',t:'Laistyk tolygiai: po sausros gausiai palaistyti vaisiai trūkinėja. Nešlapink lapų.',w:[4,20,0,110],j:[
+['seja','03-10','03-28','Daigams: ant šiltos ir labai šviesios palangės.'],
+['prieziura','04-01','04-18','Pikuok daigus, kai turi 2 tikruosius lapus.'],
+['*sodinimas','05-15','06-05','Į šiltnamį nuo gegužės vidurio, į lauką po šalnų, birželio pradžioje.'],
+['prieziura',10,80,'Kas savaitę išlaužyk pažastinius ūglius ir pririšk stiebą.'],
+['tresimas',14,21,'Kompleksinės trąšos arba dilgėlių raugas (1:10).'],
+['tresimas',35,45,'Mezgant vaisius: daugiau kalio, mažiau azoto. Kartok kas 2 savaites.'],
+['derlius',60,115,'Skink nurausvėjusius, jie subręs ir namuose.']]},
+{id:'bulves',n:'Bulvės',g:'6–10 cm',a:'30 cm, tarp eilių 70 cm',s:'Pupelės, kopūstai',t:'Vandens labiausiai reikia žydėjimo metu, tada auga gumbai.',w:[8,20,35,85],j:[
+['prieziura','04-01','04-20','Daigink sėklines šviesiai ir vėsiai, 10–15 °C.'],
+['*sodinimas','04-25','05-20','Sodink, kai žemė įšyla iki 7–8 °C. Į duobutę įberk komposto.'],
+['prieziura',21,30,'Pirmas apkaupimas, kai stiebai 10–15 cm.'],
+['prieziura',36,48,'Antras apkaupimas prieš žydėjimą. Tikrink kolorado vabalus.'],
+['tresimas',25,35,'Prieš kaupdamas pabarstyk kompleksinių trąšų.'],
+['derlius',75,130,'Ankstyvas kask po žydėjimo, žiemines praėjus 2 savaitėms po to, kai nudžiūsta stiebai.']]},
+{id:'burokeliai',n:'Burokėliai',g:'2–3 cm',a:'8–10 cm, tarp eilių 30 cm',s:'Svogūnai, salotos',t:'Iš vienos sėklos dygsta keli daigai, todėl retinti būtina.',w:[6,15,0,105],j:[
+['*seja','04-28','05-25','Sėk, kai žemė įšyla iki 8–10 °C.'],
+['prieziura',20,32,'Išretink iki 8–10 cm. Išrautus gali persodinti.'],
+['tresimas',40,52,'Kompleksinės trąšos arba medžio pelenai.'],
+['derlius',95,140,'Rauk iki stiprių šalnų, lapus nusuk.']]},
+{id:'cesnakai',n:'Česnakai',win:1,g:'5–7 cm',a:'10–12 cm, tarp eilių 25 cm',s:'Morkos, braškės, pomidorai',t:'Datos žieminiams česnakams. Po žemės ūgliais pavasarį duok azoto kuo anksčiau.',w:[7,12,200,260],j:[
+['*sodinimas','10-01','10-31','Sodink skilteles 3–4 savaites prieš įšalą, smaigaliu į viršų.'],
+['tresimas',165,185,'Nutirpus sniegui patręšk azotu.'],
+['tresimas',215,230,'Antras tręšimas: kompleksinės trąšos su kaliu.'],
+['prieziura',240,260,'Išlaužyk žiedynstiebius, galvos užaugs didesnės.'],
+['derlius',275,295,'Kask, kai pagelsta apatiniai lapai. Džiovink pavėsyje 2–3 savaites.']]},
+{id:'kopustai',n:'Kopūstai',g:'daigams 1 cm',a:'50 cm, tarp eilių 60 cm',s:'Krapai, salierai, bulvės',t:'Nuo drugių ir spragių labiausiai padeda smulkus tinklas.',w:[4,20,0,110],j:[
+['seja','03-20','04-20','Daigams: vėsioje ir šviesioje vietoje.'],
+['*sodinimas','05-01','06-05','Sodink daigus su 4–6 lapais, iškart uždenk tinklu.'],
+['tresimas',14,24,'Azoto trąšos arba dilgėlių raugas.'],
+['tresimas',40,52,'Pradėjus sukti gūžes: kompleksinės trąšos su kaliu.'],
+['prieziura',20,45,'Apkaupk ir tikrink apatinę lapų pusę, ar nėra vikšrų.'],
+['derlius',70,150,'Ankstyvus nuo liepos, žieminius spalį prieš didelius šalčius.']]},
+{id:'paprikos',n:'Paprikos',g:'daigams 1 cm',a:'35–40 cm, tarp eilių 50 cm',s:'Bazilikai, svogūnai',t:'Lietuvoje patikimai auga tik šiltnamyje.',w:[3,15,0,110],j:[
+['seja','02-15','03-10','Daigams: 25 °C, dygsta 1–2 savaites. Reikia papildomos šviesos.'],
+['*sodinimas','05-18','06-08','Sodink į šiltnamį, kai naktį nebūna žemiau 12 °C.'],
+['tresimas',14,22,'Kompleksinės trąšos.'],
+['tresimas',38,48,'Mezgant vaisius: trąšos su kaliu, kartok kas 2 savaites.'],
+['derlius',65,115,'Skink žalias arba palauk, kol nuraus.']]},
+{id:'cukinijos',n:'Cukinijos',g:'3–4 cm',a:'80–100 cm',s:'Kukurūzai, pupelės, svogūnai',t:'Dviejų augalų šeimai dažniausiai užtenka.',w:[3,20,0,90],j:[
+['seja','04-25','05-10','Daigams: po vieną sėklą į indelį.'],
+['*seja','05-20','06-08','Po šalnų sėk į lauką arba sodink daigus. Į duobę įdėk kibirą komposto.'],
+['tresimas',21,30,'Kompleksinės trąšos arba dilgėlių raugas (1:10).'],
+['derlius',45,95,'Pjauk 15–20 cm ilgio kas 2–3 dienas.']]},
+{id:'moliugai',n:'Moliūgai',g:'3–5 cm',a:'100–150 cm',s:'Kukurūzai, pupelės',t:'Labai gerai auga ant seno komposto krūvos.',w:[4,20,0,85],j:[
+['seja','04-25','05-10','Daigams: po vieną sėklą į indelį.'],
+['*seja','05-20','06-05','Po šalnų sėk į lauką arba sodink daigus.'],
+['tresimas',24,34,'Kompleksinės trąšos arba dilgėlių raugas.'],
+['prieziura',60,75,'Palik 2–3 vaisius, nugnybk viršūnes, po vaisiais padėk lentelę.'],
+['derlius',100,125,'Nuimk prieš šalnas su koteliu.']]},
+{id:'zirniai',n:'Žirniai',g:'3–5 cm',a:'5 cm, tarp eilių 30–40 cm',s:'Morkos, ridikėliai, agurkai',t:'Azotą pasigamina patys, papildomai beveik netręšk.',w:[5,15,0,75],j:[
+['*seja','04-08','05-10','Sėk anksti, nedidelių šalnų nebijo.'],
+['prieziura',18,28,'Įsmeik šakų arba ištempk tinklą.'],
+['derlius',60,85,'Skink kas 2 dienas, kol ankštys žalios.']]},
+{id:'pupeles',n:'Šparaginės pupelės',g:'3–4 cm',a:'8–10 cm, tarp eilių 40 cm',s:'Agurkai, bulvės, kopūstai',t:'Nesodink šalia svogūnų ir česnakų. Žalių pupelių nevalgyk, jas būtina išvirti.',w:[5,15,0,80],j:[
+['*seja','05-15','06-10','Sėk į įšilusią žemę po šalnų.'],
+['prieziura',18,28,'Apkaupk, vijoklinėms įsmeik kartis.'],
+['derlius',55,85,'Skink jaunas ankštis kas 2–3 dienas.']]},
+{id:'salotos',n:'Salotos',g:'0,5–1 cm',a:'20–25 cm',s:'Ridikėliai, morkos, agurkai',t:'Per karščius sėk pusiau pavėsyje, kitaip išbėga į žiedus.',w:[2,10,0,55],j:[
+['*seja','04-10','05-20','Sėk po truputį kas 2–3 savaites.'],
+['prieziura',15,24,'Išretink iki 20–25 cm, išrautus daigelius suvalgyk.'],
+['derlius',35,60,'Skink išorinius lapus arba pjauk visą galvą.'],
+['seja','08-01','08-20','Rudeninė sėja.']]},
+{id:'krapai',n:'Krapai',g:'1–2 cm',a:'tarp eilių 20 cm',s:'Agurkai, kopūstai',t:'Išdygsta ir patys, jei rudenį paliksi subrendusių sėklų.',w:[4,10,0,50],j:[
+['*seja','04-10','05-20','Sėk kas 3 savaites, kad turėtum šviežių iki rudens.'],
+['derlius',35,60,'Skink jaunus lapelius, žiedynus pasilik agurkams.'],
+['seja','07-01','07-31','Vėlyva sėja rudeniui.']]},
+{id:'petrazoles',n:'Petražolės',g:'1 cm',a:'5–8 cm, tarp eilių 20–25 cm',s:'Pomidorai, ridikėliai',t:'Dygsta iki 3–4 savaičių, neskubėk persėti.',w:[5,12,0,130],j:[
+['*seja','04-10','05-10','Sėklas pamirkyk parą šiltame vandenyje.'],
+['prieziura',35,45,'Išretink iki 5–8 cm.'],
+['tresimas',50,62,'Kompleksinės trąšos arba kompostas.'],
+['derlius',75,170,'Skink išorinius stiebelius, ataugs nauji.']]},
+{id:'spinatai',n:'Špinatai',g:'2–3 cm',a:'8–10 cm, tarp eilių 25 cm',s:'Braškės, ridikėliai, kopūstai',t:'Mėgsta vėsą, vasarą greitai žydi.',w:[3,12,0,45],j:[
+['*seja','04-05','05-05','Sėk vos pradžiūvus žemei.'],
+['prieziura',14,22,'Išretink iki 8–10 cm.'],
+['derlius',35,55,'Skink lapus, kol nepasirodė žiedstiebis.'],
+['seja','08-05','08-31','Rudeninė sėja, derlius rugsėjį ir spalį.']]}
+];
+const by=Object.fromEntries(C.map(c=>[c.id,c]));
+const M=['sausis','vasaris','kovas','balandis','gegužė','birželis','liepa','rugpjūtis','rugsėjis','spalis','lapkritis','gruodis'],MG=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const WD=['sekmadienis','pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis'];
+const cap=s=>s[0].toUpperCase()+s.slice(1),p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),diff=(a,b)=>Math.round((a-b)/864e5);
+let T=pd(iso(new Date()));
+const S={crops:['ridikeliai','svogunai','morkos','agurkai','pomidorai','bulves','burokeliai','cesnakai'],shift:0,g:{},own:{}};
+let month=-1,db=null,ready=false,open=null;
+const fmt=d=>MG[d.getMonth()]+' '+d.getDate()+' d.',range=(a,b)=>a.getMonth()===b.getMonth()?`${MG[a.getMonth()]} ${a.getDate()}–${b.getDate()} d.`:fmt(a)+' – '+fmt(b);
+const G=id=>S.g[id]||(S.g[id]={done:{},water:null});
+const fix=(md,s)=>{const d=pd(s+'-'+md);return md>'02-10'&&md<'07-01'?add(d,S.shift):d};
+const mi=c=>c.j.findIndex(j=>j[0][0]==='*');
+function cycle(c,s){const m=mi(c),done=G(c.id).done,md=done[s+':'+m];let base=null;
+ if(m>=0)base=md?pd(md):(()=>{const a=fix(c.j[m][1],s),b=fix(c.j[m][2],s);return add(a,Math.round(diff(b,a)/2))})();
+ return c.j.map((j,i)=>{const rel=typeof j[1]==='number',key=s+':'+i;return{c,i,key,k:j[0].replace('*',''),main:i===m,a:rel?add(base,j[1]):fix(j[1],s),b:rel?add(base,j[2]):fix(j[2],s),t:j[3],done:done[key],guess:rel&&!md}})}
+const mine=()=>[by.bendra,...S.crops.map(i=>by[i]).filter(Boolean)];
+const all=()=>{const Y=T.getFullYear();return mine().flatMap(c=>[Y-1,Y,Y+1].flatMap(s=>cycle(c,s))).concat(Object.entries(S.own).map(([id,o])=>({own:id,k:'prieziura',a:pd(o.date),b:pd(o.date),t:o.text,done:o.done}))).sort((x,y)=>x.a-y.a)};
+const cur=c=>{const Y=T.getFullYear(),m=T.getMonth();return c.win?(m<7?Y-1:Y):(m>9?Y+1:Y)};
+
+function job(x,plain){const late=!x.done&&x.b<T,w=x.own?fmt(x.a):range(x.a,x.b);
+ return`<div class="job"><button class="tick" aria-pressed="${!!x.done}" aria-label="Atlikta" data-${x.own?`own="${esc(x.own)}"`:`c="${x.c.id}" data-k="${x.key}"`}>${x.done?'✓':''}</button><div><div class="top">${tag(x.k,x.own?'Mano darbas':'')}${x.own?'':x.c.id==='bendra'||plain?plain?'':`<span class="nm">${x.c.n}</span>`:`<button class="nm" data-open="${x.c.id}">${x.c.n}</button>`}</div><div class="when">${x.done?'Atlikta '+fmt(pd(x.done)):(late?'<span class="late">Vėluoja</span> ':'')+cap(w)}${x.guess&&!x.done?' <span class="mut">(apytiksliai)</span>':''}</div><div>${esc(x.t)}</div>${x.own?`<button data-del="${esc(x.own)}" style="margin-top:6px">Ištrinti</button>`:''}</div></div>`}
+function drawJobs(){const A=all();let h='';
+ if(month<0){const now=A.filter(x=>!x.done&&x.a<=T&&(x.own||diff(T,x.b)<=(x.main?21:7))&&!(x.guess&&x.b<T)),next=A.filter(x=>!x.done&&x.a>T).slice(0,7);
+  h=`<h2>Ką daryti dabar</h2>${now.map(x=>job(x)).join('')||'<p>Šiandien skubių darbų nėra.</p>'}<h2>Artimiausi darbai</h2>${next.map(x=>job(x)).join('')}`}
+ else{const y=T.getFullYear()+(month<T.getMonth()?1:0),a=new Date(y,month,1),b=new Date(y,month+1,0),L=A.filter(x=>x.a<=b&&x.b>=a);h=`<h2>${cap(M[month])} ${y}</h2>`+(L.map(x=>job(x)).join('')||'<p>Šį mėnesį tavo daržovėms darbų nėra.</p>')}
+ $('jobs').innerHTML=h;$('waterbox').hidden=month>=0}
+const wet=()=>mine().filter(c=>c.w).flatMap(c=>{const m=mi(c),Y=T.getFullYear();return[Y-1,Y].flatMap(s=>{const d=G(c.id).done[s+':'+m];if(!d)return[];const p=pd(d),n=diff(T,p);if(n<c.w[2]||n>c.w[3])return[];const w=G(c.id).water,start=add(p,c.w[2]),last=w&&pd(w)>=start?pd(w):null;return[{c,due:last?add(last,c.w[0]):start}]})}).sort((a,b)=>a.due-b.due);
+function drawWater(){const L=wet();$('water').innerHTML=L.length?`<p style="margin-bottom:8px"><button class="pri" id="rain">Palaisčiau viską arba gerai palijo</button></p>`+L.map(({c,due})=>{const n=diff(due,T);return`<div class="job"><button class="tick" data-w="${c.id}" aria-label="Palaisčiau: ${c.n}">${n>0?'✓':''}</button><div><div class="top">${tag('laistymas')}<button class="nm" data-open="${c.id}">${c.n}</button></div><div class="when">${n<=0?'Šiandien':n===1?'Rytoj':cap(fmt(due))}</div><div>Apie ${c.w[1]} l į 1 m², kas ${c.w[0]} d. Per karščius dažniau.</div></div></div>`}).join(''):'<p>Kai pažymėsi, kad daržovę pasėjai ar pasodinai, čia matysi, kada ir kiek ją laistyti.</p>'}
+function drawYear(){const Y=T.getFullYear()+(T.getMonth()>9?1:0),a0=new Date(Y,0,1),len=diff(new Date(Y+1,0,1),a0),pc=d=>Math.max(0,Math.min(100,diff(d,a0)/len*100));
+ $('ytitle').textContent=Y+' metų planas';
+ $('gantt').innerHTML=mine().slice(1).map(c=>{let bars='';for(const s of[Y-1,Y])for(const x of cycle(c,s)){if(x.b<a0||x.a.getFullYear()>Y)continue;const l=pc(x.a),low=x.k==='tresimas'||x.k==='prieziura';bars+=`<i class="${x.k}" style="left:${l}%;width:${Math.max(1.5,pc(add(x.b,1))-l)}%;top:${low?19:2}px"></i>`}
+ return`<div class="g"><button class="nm" data-open="${c.id}">${c.n}</button><div class="track">${bars}${T.getFullYear()===Y?`<span class="now" style="left:${pc(T)}%"></span>`:''}</div></div>`}).join('')||'<p>Pirma pasirink daržoves.</p>'}
+function drawCrops(){$('crops').innerHTML=C.slice(1).map(c=>{const on=S.crops.includes(c.id);return`<div class="crop ${on?'on':''}"><button data-open="${c.id}">${c.n}</button><button data-add="${c.id}" aria-pressed="${on}">${on?'✓ Auginu':'+ Pridėti'}</button></div>`}).join('');
+ $('shift').innerHTML=[[-7,'Ankstyvas'],[0,'Įprastas'],[7,'Vėlyvas']].map(([v,t])=>`<button data-shift="${v}" aria-pressed="${S.shift===v}">${t}${v?` (${v>0?'+':'−'}7 d.)`:''}</button>`).join('')}
+function drawDlg(){if(!open)return;const c=by[open],s=cur(c),L=cycle(c,s),m=L.find(x=>x.main),on=S.crops.includes(c.id);
+ $('dlg').innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>${c.n}</h2><button data-close>Uždaryti</button></div><dl><dt>Gylis</dt><dd>${c.g}</dd><dt>Atstumai</dt><dd>${c.a}</dd><dt>Laistymas</dt><dd>kas ${c.w[0]} d., apie ${c.w[1]} l į 1 m²</dd><dt>Geri kaimynai</dt><dd>${c.s}</dd></dl><p>${c.t}</p>`+(on?`<p style="margin-top:14px"><label for="md"><b>Kada ${m.k==='seja'?'pasėjai':'pasodinai'}?</b> Kiti darbai persiskaičiuos.</label><br><input type="date" id="md" data-key="${m.key}" value="${m.done||''}" style="margin-top:6px"></p>`:`<p style="margin-top:14px"><button class="pri" data-add="${c.id}">Pridėti prie mano daržo</button></p>`)+[...L].sort((a,b)=>a.a-b.a).map(x=>on?job(x,1):`<div style="padding:10px 0;border-bottom:1px solid var(--line)">${tag(x.k)} <span class="when">${cap(range(x.a,x.b))}</span><br>${x.t}</div>`).join('')}
+function draw(){$('day').textContent=cap(WD[T.getDay()])+', '+fmt(T);drawJobs();drawWater();drawYear();drawCrops();drawDlg();
+ $('months').innerHTML=['Dabar',...M.map(cap)].map((t,i)=>`<button data-m="${i-1}" aria-pressed="${month===i-1}">${t}</button>`).join('')}
+$('keys').innerHTML=['seja','sodinimas','tresimas','prieziura','derlius'].map(k=>tag(k)).join('');$('ms').innerHTML=['S','V','K','B','G','B','L','R','R','S','L','G'].map(x=>`<span>${x}</span>`).join('');
+
+const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+const chain={};
+function save(path,data){if(!ready){say('Pakeitimas kol kas neišsaugotas: saugykla nepasiekiama.');return}
+ const v=data&&JSON.parse(JSON.stringify(data));chain[path]=(chain[path]||Promise.resolve()).then(()=>v?db.doc(path).set(v):db.doc(path).delete()).then(()=>say(''),()=>say('Nepavyko išsaugoti. Patikrink ryšį ir bandyk dar kartą.'))}
+const saveG=id=>save('garden/'+id,S.g[id]),saveSet=()=>save('garden/settings',{crops:S.crops,shift:S.shift});
+let tt;function toast(t,undo){const e=$('toast');e.hidden=false;e.firstChild.textContent=t;e.lastChild.onclick=()=>{undo();draw();e.hidden=true};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+function mark(id,key,val){const g=G(id),old=g.done[key];const put=v=>{if(v)g.done[key]=v;else delete g.done[key];saveG(id)};put(val);draw();return()=>put(old)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('dlg'))$('dlg').close();return}const d=b.dataset;
+ if(d.m!==undefined){month=+d.m;const x=$('months').scrollLeft;draw();$('months').scrollLeft=x}
+ else if(d.k){const was=G(d.c).done[d.k],u=mark(d.c,d.k,was?null:iso(T));if(!was&&!open)toast('Pažymėta: atlikta',u)}
+ else if(d.own){const o=S.own[d.own];const flip=()=>{o.done=o.done?null:iso(T);save('own/'+d.own,o)};flip();draw();if(o.done)toast('Pažymėta: atlikta',flip)}
+ else if(d.del){const o=S.own[d.del];delete S.own[d.del];save('own/'+d.del,null);draw();toast('Darbas ištrintas',()=>{S.own[d.del]=o;save('own/'+d.del,o)})}
+ else if(d.w||b.id==='rain'){const ids=d.w?[d.w]:[...new Set(wet().map(x=>x.c.id))],old=ids.map(i=>G(i).water);ids.forEach(i=>{G(i).water=iso(T);saveG(i)});draw();toast('Laistymas pažymėtas',()=>ids.forEach((i,n)=>{G(i).water=old[n];saveG(i)}))}
+ else if(d.add){S.crops=S.crops.includes(d.add)?S.crops.filter(x=>x!==d.add):[...S.crops,d.add];saveSet();draw()}
+ else if(d.shift!==undefined){S.shift=+d.shift;saveSet();draw()}
+ else if(d.open){open=d.open;drawDlg();$('dlg').showModal();$('dlg').scrollTop=0}
+ else if(d.close!==undefined)$('dlg').close()});
+$('dlg').addEventListener('close',()=>open=null);
+$('dlg').addEventListener('change',e=>{if(e.target.id==='md')mark(open,e.target.dataset.key,e.target.value||null)});
+$('own').addEventListener('submit',e=>{e.preventDefault();const id='d'+Date.now().toString(36),o={text:$('own-text').value.trim(),date:$('own-date').value,done:null};if(!o.text||!o.date)return;S.own[id]=o;save('own/'+id,o);$('own').reset();draw();toast('Darbas pridėtas',()=>{delete S.own[id];save('own/'+id,null)})});
+const route=()=>{const h=location.hash.slice(1),v=['darbai','metai','darzoves'].includes(h)?h:'darbai';for(const x of['darbai','metai','darzoves'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();draw();
+document.addEventListener('visibilitychange',()=>{const n=pd(iso(new Date()));if(+n!==+T){T=n;draw()}});
+
+function icsText(){const q=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),z=s=>iso(s).replace(/-/g,''),end=add(T,365),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const fold=l=>{let o='',n=0;for(const ch of l){const w=new TextEncoder().encode(ch).length;if(n+w>73){o+='\r\n ';n=1}o+=ch;n+=w}return o};
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mano darzas//LT','CALSCALE:GREGORIAN',...all().filter(x=>!x.done&&x.a>=T&&x.a<=end).flatMap(x=>['BEGIN:VEVENT','UID:'+(x.own||x.c.id+'-'+x.key.replace(':','-'))+'@mano-darzas','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+z(x.a),'DTEND;VALUE=DATE:'+z(add(x.a,1)),'SUMMARY:'+q(x.own?x.t:x.c.n+': '+K[x.k][0].toLowerCase()),'DESCRIPTION:'+q(x.t+(x.own?'':' Laikas: '+range(x.a,x.b))),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Daržo darbas','TRIGGER:PT9H','END:VALARM','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+self.icsText=icsText;
+const file=(name,data,type)=>{const u=URL.createObjectURL(new Blob([data],{type})),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+$('ics').addEventListener('click',()=>{file('darzo-kalendorius.ics',icsText(),'text/calendar');$('icsmsg').textContent='Atidaryk atsisiųstą failą ir patvirtink įkėlimą į kalendorių.'});
+/* Saugykla telefone: vienas įrašas localStorage */
+const KEY='mano-darzas-v1';let store={};
+const isD=x=>/^\d{4}-\d\d-\d\d$/.test(x),obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+function apply(raw){const v=obj(raw),set=v['garden/settings'];S.g={};S.own={};
+ if(set&&Array.isArray(set.crops))S.crops=set.crops.filter(i=>by[i]&&i!=='bendra');if(set&&[-7,0,7].includes(set.shift))S.shift=set.shift;
+ for(const[k,x]of Object.entries(v)){const[p,id]=k.split('/'),o=obj(x);if(p==='garden'&&by[id])S.g[id]={done:Object.fromEntries(Object.entries(obj(o.done)).filter(([,d])=>isD(d))),water:isD(o.water)?o.water:null};else if(p==='own'&&id&&isD(o.date))S.own[id]={text:String(o.text),date:o.date,done:isD(o.done)?o.done:null}}store=v}
+const flush=()=>localStorage.setItem(KEY,JSON.stringify(store));
+db={doc:p=>({set:async v=>{store[p]=v;flush()},delete:async()=>{delete store[p];flush()}})};
+try{apply(JSON.parse(localStorage.getItem(KEY)||'{}'));ready=true}catch{say('Naršyklė neleidžia saugoti duomenų. Išjunk privatų režimą.')}
+draw();if(ready)navigator.storage?.persist?.().catch(()=>{});
+$('bk').addEventListener('click',()=>{file('darzo-kopija.json',JSON.stringify(store),'application/json');$('bkmsg').textContent='Kopija atsisiųsta.'});
+$('rs').addEventListener('click',()=>$('rf').click());
+$('rf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const v=JSON.parse(await f.text());if(!v||typeof v!=='object'||Array.isArray(v)||!Object.keys(v).every(k=>/^(garden|own)\//.test(k)))throw 0;const old=store;apply(v);flush();draw();$('bkmsg').textContent='Duomenys atkurti.';toast('Duomenys atkurti',()=>{S.crops=['ridikeliai','svogunai','morkos','agurkai','pomidorai','bulves','burokeliai','cesnakai'];S.shift=0;apply(old);flush()})}catch{$('bkmsg').textContent='Šis failas nėra daržo kopija.'}});
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}</script>
+</body></html>
